@@ -326,7 +326,14 @@ def handle_message(message: str, state: dict[str, Any] | None = None, session_id
         else:
             result = evaluate_treatment(treatment_id)
             if not result.get("success"):
-                response = result.get("message", "The treatment could not be evaluated.")
+                # Some domain services return structured blockers instead of a
+                # top-level message for not-found results. Surface that detail
+                # so the user receives an accurate recovery response.
+                response = (
+                    result.get("message")
+                    or " ".join(result.get("blockers", []))
+                    or "The treatment could not be evaluated."
+                )
             elif result["eligible"]:
                 response = (
                     f"**Treatment {treatment_id}: ELIGIBLE under the configured workflow checks.**\n\n"

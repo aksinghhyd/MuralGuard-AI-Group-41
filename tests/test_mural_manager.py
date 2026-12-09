@@ -1,8 +1,7 @@
 import uuid
-from src.database import get_connection
 import pytest
 
-from src.database import initialize_database
+from src.database import get_connection, initialize_database
 from src.seed_data import seed_murals
 from src.mural_manager import (
     add_mural,
@@ -14,6 +13,8 @@ from src.mural_manager import (
 
 @pytest.fixture(autouse=True)
 def prepare_data():
+    """Initialize the database and insert synthetic mural records."""
+
     initialize_database()
     seed_murals()
 
@@ -37,9 +38,9 @@ def test_list_murals():
     assert len(murals) >= 3
 
 
-
 def test_add_new_mural():
-    # Generate a unique ID for every test execution
+    """Verify that a new mural can be registered and retrieved."""
+
     test_mural_id = f"M-TEST-{uuid.uuid4().hex[:8]}"
 
     result = add_mural(
@@ -51,24 +52,22 @@ def test_add_new_mural():
         "Synthetic test record"
     )
 
-    try:
-        assert result["success"] is True
-
-        mural = get_mural(test_mural_id)
-
-        assert mural is not None
-        assert mural["mural_name"] == "Test Mural"
-
-    finally:
-        # Remove temporary test data after the test
-        with get_connection() as conn:
-            conn.execute(
-                "DELETE FROM murals WHERE mural_id = ?",
-                (test_mural_id,)
-            )
-
     assert result["success"] is True
-    assert get_mural("M-104") is not None
+
+    mural = get_mural(test_mural_id)
+
+    assert mural is not None
+    assert mural["mural_id"] == test_mural_id
+    assert mural["mural_name"] == "Test Mural"
+
+    # Remove the temporary test record.
+    with get_connection() as conn:
+        conn.execute(
+            "DELETE FROM murals WHERE mural_id = ?",
+            (test_mural_id,)
+        )
+
+    assert get_mural(test_mural_id) is None
 
 
 def test_update_mural_condition():

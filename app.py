@@ -1,90 +1,69 @@
+import uuid
 
 import streamlit as st
 
-# --------------------------------------------------
-# MuralGuard AI - Main Application
-# BITS Pilani WILP - Conversational AI
-# Group 41 - Assignment 1, Phase I
-# --------------------------------------------------
-
-st.set_page_config(
-    page_title="MuralGuard AI",
-    page_icon="🎨",
-    layout="wide"
+from src.conversation_manager import (
+    get_chat_history,
+    handle_message,
+    new_conversation_state,
 )
+from src.database import initialize_database
+from src.seed_data import seed_murals
 
-# Application header
+st.set_page_config(page_title="MuralGuard AI", page_icon="🎨", layout="wide")
+
+# Safe to call repeatedly: table creation and sample inserts are idempotent.
+initialize_database()
+seed_murals()
+
+if "session_id" not in st.session_state:
+    st.session_state.session_id = str(uuid.uuid4())
+if "conversation_state" not in st.session_state:
+    st.session_state.conversation_state = new_conversation_state()
+
 st.title("🎨 MuralGuard AI")
-
-st.subheader(
-    "Public-Mural Conservation and "
-    "Materials-Approval Coordinator"
-)
-
+st.subheader("Public-Mural Conservation and Materials-Approval Coordinator")
 st.info(
-    "Phase I prototype: This application uses synthetic "
-    "records and provides decision support. It does not "
-    "certify conservation materials or replace specialist approval."
+    "Phase I prototype using synthetic records. MuralGuard AI provides workflow decision support; "
+    "it does not certify materials, replace conservation specialists or authorize physical restoration."
 )
 
-# Welcome section
-st.markdown("### Welcome to MuralGuard AI")
-
-st.write(
-    "MuralGuard AI helps conservation teams manage mural records, "
-    "proposed treatments, material compatibility checks and "
-    "mandatory approval evidence."
-)
-
-# Application modules
-st.markdown("### Available Functions")
-
-col1, col2 = st.columns(2)
-
-with col1:
-    st.markdown("#### 🏛️ Mural Management")
-    st.write(
-        "Register murals and retrieve their recorded condition."
+with st.sidebar:
+    st.markdown("### Available functions")
+    st.markdown(
+        "- Retrieve and register mural records\n"
+        "- Check documented material compatibility\n"
+        "- Create treatment proposals\n"
+        "- Review approval records\n"
+        "- Evaluate treatment prerequisites"
     )
+    st.markdown("---")
+    if st.button("Start a new conversation", use_container_width=True):
+        st.session_state.session_id = str(uuid.uuid4())
+        st.session_state.conversation_state = new_conversation_state()
+        st.rerun()
+    st.caption("Data is stored in the local SQLite project database.")
 
-    st.markdown("#### 🧪 Material Compatibility")
-    st.write(
-        "Check documented compatibility between mural surfaces "
-        "and proposed treatment materials."
-    )
-
-with col2:
-    st.markdown("#### 📋 Approval Management")
-    st.write(
-        "Track required evidence and approval status."
-    )
-
-    st.markdown("#### ✅ Treatment Eligibility")
-    st.write(
-        "Identify missing prerequisites before a treatment can proceed."
-    )
-
-st.divider()
-
-# Initial conversational interface
 st.markdown("### Chat with MuralGuard AI")
+st.caption("Try: `list murals`, `show M-101`, `check compatibility for M-101 using limewash`, or `help`.")
 
-user_input = st.chat_input(
-    "Ask MuralGuard AI a question..."
-)
+history = get_chat_history(st.session_state.session_id)
+for item in history:
+    with st.chat_message(item["role"]):
+        st.markdown(item["message"])
 
-if user_input:
-
-    st.chat_message("user").write(user_input)
-
-    st.chat_message("assistant").write(
-        "The conversational engine is not connected yet. "
-        "It will be implemented in the next development stage."
+prompt = st.chat_input("Ask MuralGuard AI a question...")
+if prompt:
+    with st.chat_message("user"):
+        st.markdown(prompt)
+    answer, updated_state = handle_message(
+        prompt,
+        st.session_state.conversation_state,
+        st.session_state.session_id,
     )
+    st.session_state.conversation_state = updated_state
+    with st.chat_message("assistant"):
+        st.markdown(answer)
 
-# Footer
 st.divider()
-
-st.caption(
-    "MuralGuard AI | BITS Pilani WILP | Group 41 | Phase I"
-)
+st.caption("MuralGuard AI | BITS Pilani WILP | Conversational AI | Assignment 1 – Phase I | Group 41")

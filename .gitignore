@@ -8,7 +8,7 @@ __pycache__/
 venv/
 env/
 
-# Environment secrets
+# Environment variables
 .env
 
 # Jupyter
@@ -23,3 +23,11 @@ env/
 # OS
 .DS_Store
 Thumbs.db
+
+# Test and cache files
+.pytest_cache/
+
+# SQLite database
+data/*.db
+data/*.db-shm
+data/*.db-wal

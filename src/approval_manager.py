@@ -1,11 +1,13 @@
 from src.database import get_connection
 
+# Keep approval statuses aligned with the treatment eligibility workflow.
 ALLOWED_APPROVAL_STATUSES = {"pending", "approved", "rejected"}
 
 
 def create_approval(treatment_id, approval_type, reviewer_name="",
                     approval_status="pending", evidence_reference="", comments=""):
     """Create an approval record for a treatment."""
+    # Normalize only the human-entered approval fields at the API boundary.
     if not approval_type or not approval_type.strip():
         return {"success": False, "message": "Approval type is required."}
     if approval_status not in ALLOWED_APPROVAL_STATUSES:
@@ -37,6 +39,7 @@ def update_approval(approval_id, approval_status, reviewer_name=None,
     if approval_status not in ALLOWED_APPROVAL_STATUSES:
         return {"success": False, "message": "Invalid approval status. Use pending, approved or rejected."}
 
+    # Load the existing row before applying partial updates.
     with get_connection() as conn:
         existing = conn.execute(
             "SELECT * FROM approvals WHERE approval_id = ?", (approval_id,)

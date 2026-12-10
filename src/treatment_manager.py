@@ -5,13 +5,13 @@ from src.database import get_connection
 from src.material_validator import check_material_compatibility
 from src.approval_manager import list_approvals
 
-# Configurable demonstration roles, not real-world regulatory requirements.
+# Demo-only roles; can be replaced with project-specific requirements.
 DEFAULT_REQUIRED_APPROVAL_TYPES = (
     "conservation_specialist",
     "project_authority",
 )
 
-# These are execution states. Eligibility evaluation must not overwrite them.
+# Eligibility checks must not overwrite active or finished treatments.
 PROTECTED_EXECUTION_STATUSES = {"in_progress", "completed"}
 
 
@@ -142,7 +142,7 @@ def _get_latest_approvals(treatment_id):
     for approval in approvals:
         key = _normalize_approval_type(approval.get("approval_type"))
         if key:
-            # Rows are ascending by timestamp/id, so later rows replace earlier ones.
+            # Ascending rows ensure the newest approval replaces earlier decisions by type.
             latest_by_type[key] = approval
 
     return approvals, latest_by_type
@@ -234,8 +234,8 @@ def evaluate_treatment(
                 f"Approved decision '{approval_type}' has no evidence reference."
             )
 
-    # A latest rejected decision for any recorded approval type remains a blocker,
-    # preserving the original workflow's conservative rejection behaviour.
+    # Rejections remain blockers across approval types until a newer approved
+    # decision is recorded, preventing an inconsistent eligibility result.
     for approval_type, latest in latest_by_type.items():
         if _clean_text(latest.get("approval_status")).lower() == "rejected":
             display_type = _clean_text(latest.get("approval_type")) or approval_type

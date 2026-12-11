@@ -55,13 +55,11 @@ The assignment requires each member to identify themselves, explain their module
 
 | Member | Individual module demonstration | Recording timestamp |
 |---|---|---|
-| AMIT KUMAR SINGH | Demonstrate `app.py` and `src/conversation_manager.py`; run at least one multi-turn conversation and explain context handling/recovery. | To be entered from the final recording |
-| PALADI S G VENKATA VIJAY | Demonstrate `src/database.py` and `src/mural_manager.py`; register/retrieve/update a mural and explain test database isolation. | To be entered from the final recording |
-| THOTAPALLI VENKATA SRINIVAS KALYAN | Demonstrate `src/material_validator.py`; show compatible, incompatible and unknown compatibility outcomes. | To be entered from the final recording |
-| AMIT KUMAR | Demonstrate `src/approval_manager.py` and `src/treatment_manager.py`; show treatment blocking and eligibility behavior for approval/evidence prerequisites. | To be entered from the final recording |
+| AMIT KUMAR SINGH | Demonstrate `app.py` and `src/conversation_manager.py`; run at least one multi-turn conversation and explain context handling/recovery. | 00:01-05:23 |
+| PALADI S G VENKATA VIJAY | Demonstrate `src/database.py` and `src/mural_manager.py`; register/retrieve/update a mural and explain test database isolation. | 05:24-10:02 |
+| THOTAPALLI VENKATA SRINIVAS KALYAN | Demonstrate `src/material_validator.py`; show compatible, incompatible and unknown compatibility outcomes. | 10:03-14:10 |
+| AMIT KUMAR | Demonstrate `src/approval_manager.py` and `src/treatment_manager.py`; show treatment blocking and eligibility behavior for approval/evidence prerequisites. | 14:11-19:46 |
 
-**Final Microsoft Stream URL:** Add after recording upload and access-permission testing.  
-**Note:** The timestamps and final recording URL cannot be completed until the recording exists. The table above provides the precise demonstration scope for each member.
 
 ## Submission integrity note
 

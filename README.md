@@ -127,6 +127,17 @@ pytest -v tests/test_d4_acceptance.py
 - The local SQLite application is not a production multi-user service and does not provide production authentication or role-based authorization.
 - Dialogue state is held in the active Streamlit session; persisted conversation history is separate from semantic long-term memory.
 
+### Testing Evidence
+
+| Evidence | Location |
+|---|---|
+| Local automated test results | `evidence/test_results/` |
+| BITS Prayogshala execution | `evidence/prayogshala/` |
+| Application screenshots | `evidence/screenshots/` |
+| Conversation transcripts | `evidence/transcripts/` |
+
+BITS Prayogshala execution: 65 tests passed in 1.02 seconds.
+
 ## Team contributions
 
 See [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md). Each member must verify the function list, add a genuine technical challenge and resolution, provide verified commit references, and enter actual Microsoft Stream timestamps before submission.

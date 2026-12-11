@@ -7,6 +7,7 @@ from pathlib import Path
 # --------------------------------------------------
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+# Create the data directory before SQLite opens the database file.
 DATA_DIR = PROJECT_ROOT / "data"
 DATABASE_PATH = DATA_DIR / "muralguard.db"
 
@@ -21,6 +22,7 @@ def get_connection():
 
     connection = sqlite3.connect(DATABASE_PATH)
     connection.row_factory = sqlite3.Row
+    # SQLite requires foreign-key enforcement to be enabled for each connection.
     connection.execute("PRAGMA foreign_keys = ON")
 
     return connection

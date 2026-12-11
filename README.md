@@ -127,20 +127,30 @@ pytest -v tests/test_d4_acceptance.py
 - The local SQLite application is not a production multi-user service and does not provide production authentication or role-based authorization.
 - Dialogue state is held in the active Streamlit session; persisted conversation history is separate from semantic long-term memory.
 
-### Testing Evidence
+## Testing and evidence
 
-| Evidence | Location |
+Run the complete automated suite from the repository root:
+
+```bat
+conda activate muralguard
+python -m pytest -v
+```
+
+The supplied test evidence records **65 passed** in the full suite, including 13 D4 acceptance tests (8 scenario tests and 5 negative/edge tests). Re-run the suite against the exact final commit before submission and retain the output.
+
+| Evidence | Repository location |
 |---|---|
-| Local automated test results | `evidence/test_results/` |
-| BITS Prayogshala execution | `evidence/prayogshala/` |
 | Application screenshots | `evidence/screenshots/` |
-| Conversation transcripts | `evidence/transcripts/` |
+| BITS Prayogshala execution screenshot | `evidence/Prayogshala/03_Prayogshala_Test_Results.jpg` |
+| D4 evidence log | `evidence/D4_EVIDENCE_LOG.md` |
+| Technical report and report screenshots | `report/` and `report/screenshots/` |
+| D4 test plan | `docs/D4_TEST_PLAN.md` |
 
-BITS Prayogshala execution: 65 tests passed in 1.02 seconds.
+The archive includes selected application screenshots and test-run evidence. It does **not** include a separate folder of full conversational transcript files; refer to the report and recording, and add transcript files if required by the final submission instructions.
 
 ## Team contributions
 
-See [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md). Each member must verify the function list, add a genuine technical challenge and resolution, provide verified commit references, and enter actual Microsoft Stream timestamps before submission.
+See [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) for the four module owners, implementation evidence, technical challenges, and the recorded individual video time ranges. Per-member commit attribution is not asserted because the supplied evidence does not establish authorship for each commit.
 
 ## Reproducibility notes
 
@@ -148,4 +158,4 @@ Use Python 3.11 and install the dependencies from `requirements.txt`. Do not com
 
 ## References and AI-use acknowledgement
 
-The project design and implementation are documented in `docs/`. Cite the BITS assignment handout and relevant course materials in the submitted report. The team should disclose AI assistance in accordance with course instructions and identify which generated suggestions or text were reviewed, adapted, tested and understood by the members.
+The project design and implementation are documented in `docs/`. The technical report cites the BITS assignment handout and course handout. The team must verify the AI-use acknowledgement against the tools actually used and the course disclosure requirements, and ensure all four members understand and can explain the submitted implementation.

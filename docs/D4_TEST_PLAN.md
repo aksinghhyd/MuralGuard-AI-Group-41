@@ -10,7 +10,7 @@ This test plan addresses D4 of the BITS Pilani WILP Conversational AI Assignment
 
 ## Automated test cases
 
-Run `pytest -v tests/test_d4_acceptance.py` and `pytest -v`. The automated tests use a temporary SQLite database. The results in the test output are the actual automated results for the machine on which the command is run.
+Run `pytest -v tests/test_d4_acceptance.py` and `pytest -v`. The automated tests use a temporary SQLite database. The test output is the actual automated result for the machine on which the command is run. The supplied archive evidence log records the screenshot result and a separate independent rerun; repeat the commands on the final commit before submission.
 
 | ID | Type | Scenario / input | Expected behavior | Actual result | Evidence |
 |---|---|---|---|---|---|
@@ -27,6 +27,10 @@ Run `pytest -v tests/test_d4_acceptance.py` and `pytest -v`. The automated tests
 | D4-11 | Negative/edge | Empty chat message | Return a helpful prompt; application remains usable | Fill after local run | Screenshot/log |
 | D4-12 | Negative/edge | Retrieve nonexistent mural M-999 | Report not found; do not update context as if found | Fill after local run | Screenshot/log |
 | D4-13 | Negative/edge | Invalid approval status `maybe` | Reject invalid value; keep approval workflow pending; do not create approval | Fill after local run | Transcript/screenshot |
+
+## Recorded automated execution evidence
+
+The supplied terminal screenshot records 65 passed in 2.46 seconds. An independent rerun of the uploaded ZIP during the repository audit also completed with 65 passed (1.79 seconds in the audit runtime). These are separate runs; retain the original screenshot result as historical evidence and use a fresh run on the final submitted commit for the final result. See `evidence/D4_EVIDENCE_LOG.md`.
 
 ## Manual Streamlit acceptance checks
 

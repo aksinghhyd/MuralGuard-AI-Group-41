@@ -3,10 +3,11 @@
 **Course:** BITS Pilani WILP — Conversational AI  
 **Project:** MuralGuard AI — Public-Mural Conservation and Materials-Approval Coordinator  
 **Group:** 41  
-**Evidence date:** 09 December 2026  
+**Evidence date:** 09–11 December 2026 (dates represented by supplied evidence and archive review)  
 **Test framework:** pytest  
 **Python environment shown in terminal:** Python 3.11.18  
-**Result shown in the submitted terminal screenshot:** **65 passed in 2.46s**
+**Result shown in the submitted terminal screenshot:** **65 passed in 2.46s**  
+**Independent rerun against the uploaded ZIP during audit:** **65 passed in 1.79s**
 
 ---
 
@@ -116,10 +117,15 @@ The recorded full-suite result in this log is the result shown in the supplied s
 
 ## 8. Evidence index
 
-Store the five PNG files listed in Section 4 in the project's `evidence/` directory. Keep this Markdown file as:
-
-```text
-evidence/D4_EVIDENCE_LOG_TEMPLATE.md
-```
+Store the five PNG files listed in Section 4 in the project's `evidence/` directory. Keep this completed log at `evidence/D4_EVIDENCE_LOG.md`. The earlier duplicate copy under `evidence/screenshots/` has been removed; screenshots belong in that folder, while the evidence log belongs directly under `evidence/`.
 
 Before final submission, verify that the screenshots are included in the Git repository, the test suite still passes from a clean checkout, and the report's D4 claims match the actual final test output.
+
+
+## 9. Evidence gaps and final-submission actions
+
+- The supplied archive contains the Prayogshala screenshot at `evidence/Prayogshala/03_Prayogshala_Test_Results.jpg`; the report and README must use this exact case-sensitive path.
+- The supplied archive does not contain separate full conversational transcript files. If the evaluator expects transcripts as standalone artifacts, export/capture genuine transcripts and add them under `evidence/transcripts/`. Do not reconstruct or fabricate transcripts from memory.
+- The supplied application screenshots do not visibly document every manual workflow (guided treatment proposal, inspection recording, approval recording and treatment evaluation). Add genuine screenshots/transcripts for those workflows if they were performed; otherwise retain this as a limitation.
+- The Stream recording URL and member timestamps are recorded in `STREAM_LINK.txt` and `CONTRIBUTIONS.md`. Confirm that the faculty can open the link.
+- Git tag and per-member commit authorship cannot be verified from a source ZIP because it does not include `.git` history. Verify the `assignment-1` tag and actual GitHub commit authorship directly in the repository.

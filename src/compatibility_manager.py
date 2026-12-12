@@ -1,6 +1,9 @@
+import logging
 import sqlite3
 
 from src.database import get_connection
+
+logger = logging.getLogger(__name__)
 
 
 def add_compatibility_rule(
@@ -11,6 +14,11 @@ def add_compatibility_rule(
     allowed_statuses = {"compatible", "incompatible"}
 
     if compatibility_status not in allowed_statuses:
+        logger.warning(
+            "Compatibility rule rejected for '%s': invalid status '%s'",
+            material_name,
+            compatibility_status,
+        )
         return {
             "success": False,
             "message": (
@@ -19,9 +27,11 @@ def add_compatibility_rule(
         }
 
     if not surface_type or not surface_type.strip():
+        logger.warning("Compatibility rule rejected: surface type is required")
         return {"success": False, "message": "Surface type is required."}
 
     if not rationale or not rationale.strip():
+        logger.warning("Compatibility rule rejected: rationale is required")
         return {"success": False, "message": "A rationale is required."}
 
     with get_connection() as conn:
@@ -35,6 +45,10 @@ def add_compatibility_rule(
         ).fetchone()
 
         if material is None:
+            logger.warning(
+                "Compatibility rule rejected: material '%s' is not registered",
+                material_name,
+            )
             return {
                 "success": False,
                 "message": f"Material '{material_name}' was not found.",
@@ -62,6 +76,11 @@ def add_compatibility_rule(
             )
 
         except sqlite3.IntegrityError:
+            logger.warning(
+                "Compatibility rule already exists for surface '%s' and material '%s'",
+                surface_type,
+                material_name,
+            )
             return {
                 "success": False,
                 "message": (
@@ -70,6 +89,12 @@ def add_compatibility_rule(
                 ),
             }
 
+    logger.info(
+        "Registered '%s' compatibility for material '%s' on surface '%s'",
+        compatibility_status,
+        material_name,
+        surface_type.strip(),
+    )
     return {"success": True, "message": "Compatibility rule registered successfully."}
 
 
@@ -77,6 +102,9 @@ def check_material_compatibility(surface_type, material_name):
     """Return the documented compatibility result or ``unknown``."""
 
     if not surface_type or not material_name:
+        logger.warning(
+            "Compatibility check incomplete: surface type and material are required"
+        )
         return {
             "status": "unknown",
             "rationale": "Surface type and material name are required.",
@@ -103,6 +131,10 @@ def check_material_compatibility(surface_type, material_name):
         ).fetchone()
 
     if row is None:
+        logger.info(
+            "Compatibility is unknown: material '%s' is not registered",
+            material_name,
+        )
         return {
             "status": "unknown",
             "rationale": (
@@ -113,6 +145,11 @@ def check_material_compatibility(surface_type, material_name):
         }
 
     if row["compatibility_status"] is None:
+        logger.info(
+            "Compatibility is unknown: no rule for material '%s' on surface '%s'",
+            material_name,
+            surface_type,
+        )
         return {
             "status": "unknown",
             "rationale": (
@@ -122,6 +159,12 @@ def check_material_compatibility(surface_type, material_name):
             "source_reference": None,
         }
 
+    logger.info(
+        "Compatibility check for material '%s' on surface '%s': %s",
+        row["material_name"],
+        row["surface_type"],
+        row["compatibility_status"],
+    )
     return {
         "status": row["compatibility_status"],
         "material_name": row["material_name"],
